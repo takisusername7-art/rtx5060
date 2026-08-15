@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: telegram-drive-bot-mtproto
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: TELEGRAM_API_BASE_URL
+        value: https://api.telegram.org
+      - key: UPDATE_MODE
+        value: polling
+      - key: PORT
+        value: "10000"
+      - key: MAX_FILE_SIZE_BYTES
+        value: "2147483648"
+      - key: MAX_CONCURRENT_UPLOADS
+        value: "1"
+      - key: UPLOAD_CHUNK_SIZE
+        value: "8388608"
+      - key: DUPLICATE_MODE
+        value: rename
+      - key: AUTO_CREATE_FOLDERS
+        value: "false"
+      - key: ORGANIZATION_MODE
+        value: none
+      - key: APPLICATION_NAME
+        value: Telegram Drive Bot
